@@ -1,0 +1,5 @@
+.register-bg {
+  background: linear-gradient(to bottom right, #007bff, #ffa500); /* Blue to Orange */
+  background-repeat: no-repeat;
+  background-size: cover;
+}
