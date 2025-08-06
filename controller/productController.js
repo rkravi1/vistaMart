@@ -443,3 +443,29 @@ export const brainTreePaymentController = async (req, res) => {
     console.log(error);
   }
 };
+//cod
+export const codOrderController = async (req, res) => {
+  try {
+    const { cart } = req.body;
+    const order = new orderModel({
+      products: cart,
+      payment: {
+        success: true,
+        mode: "COD",
+      },
+      buyer: req.user._id,
+    });
+    await order.save();
+    res.status(201).send({
+      success: true,
+      message: "COD order placed successfully",
+    });
+  } catch (error) {
+    console.log("COD error:", error);
+    res.status(500).send({
+      success: false,
+      message: "COD order failed",
+      error,
+    });
+  }
+};

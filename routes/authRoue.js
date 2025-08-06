@@ -9,6 +9,7 @@ import {
   getOrdersController,
   orderStatusController,
   getAllOrdersController,
+  getOrdersControllers,
 } from "../controller/authController.js"; // ✅ add `.js` if you're using ES Modules
 import { requireSignIn, isAdmin } from "../middlewares/authMiddleware.js";
 
@@ -46,7 +47,10 @@ router.get("/orders", requireSignIn, getOrdersController);
 //all orders
 router.get("/all-orders", requireSignIn, isAdmin, getAllOrdersController);
 
+//cod
+router.get("/orders", requireSignIn, getOrdersControllers);
 // order status update
+
 router.put(
   "/order-status/:orderId",
   requireSignIn,

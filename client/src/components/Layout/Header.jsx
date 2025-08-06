@@ -7,6 +7,7 @@ import SearchInput from "../Form/SearchInput";
 import useCategory from "../../hooks/useCategory";
 import { useCart } from "../../context/Cart";
 import {Badge} from 'antd'
+import { ShoppingCartOutlined } from "@ant-design/icons";
 
 const Header = () => {
   const [auth, setAuth] = useAuth();
@@ -36,9 +37,10 @@ const Header = () => {
           >
             <span className="navbar-toggler-icon" />
           </button>
-          <div className="collapse navbar-collapse" id="navbarTogglerDemo01">
-            <Link to="/" className="navbar-brand">
-              🛒 Ecommerce App
+          <div className="collapse navbar-collapse " id="navbarTogglerDemo01">
+            <Link to="/" className="navbar-brand d-flex align-items-center">
+              <h1 style={{ color: "blue" }}>🛒 Vista</h1>
+              <h1 style={{ color: "black", marginLeft: "10px" }}>Mart</h1>
             </Link>
             <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
               <SearchInput />
@@ -119,12 +121,13 @@ const Header = () => {
                   </li>
                 </>
               )}
-              <li className="nav-item">
-                <Badge size="small" count={cart?.length}>
-                  <NavLink to="/cart" className="nav-link">
-                  Cart 
+             <li className="nav-item d-flex align-items-center">
+                <NavLink to="/cart" className="nav-link d-flex align-items-center">
+                  <Badge count={cart?.length} size="small" offset={[6, -2]}>
+                    <ShoppingCartOutlined style={{ fontSize: "18px", color: "#000" }} />
+                  </Badge>
+                  <span className="ms-2">Cart</span>
                 </NavLink>
-                </Badge>
               </li>
             </ul>
           </div>

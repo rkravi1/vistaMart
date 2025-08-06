@@ -262,3 +262,18 @@ export const orderStatusController = async (req, res) => {
     });
   }
 };
+//cod
+
+export const getOrdersControllers = async (req, res) => {
+  try {
+    const orders = await orderModel
+      .find({ buyer: req.user._id })
+      .populate("buyer", "name email")
+      .sort({ createdAt: -1 });
+
+    res.status(200).send({ success: true, orders });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ success: false, message: "Error getting orders" });
+  }
+};

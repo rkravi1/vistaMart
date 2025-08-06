@@ -3,6 +3,7 @@ import { isAdmin, requireSignIn } from "./../middlewares/authMiddleware.js";
 import {
   brainTreePaymentController,
   braintreeTokenController,
+  codOrderController,
   createProductController,
   deleteProductController,
   getProductController,
@@ -74,5 +75,8 @@ router.get("/braintree/token", braintreeTokenController);
 
 //payments
 router.post("/braintree/payment", requireSignIn, brainTreePaymentController);
+
+// COD order route
+router.post("/cod-order", requireSignIn, codOrderController);
 
 export default router;
